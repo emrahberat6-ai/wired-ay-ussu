@@ -1,0 +1,232 @@
+{
+ "yapi": {
+  "koridor": {
+   "dosya": "koridor",
+   "tasarim": "L3 Bağlantı koridoru, K4 Ana arter tüpü",
+   "tripo": true,
+   "dik": "enine_gecit"
+  },
+  "yol": {
+   "dosya": "yol",
+   "tasarim": "Basılmış yol"
+  },
+  "hava_kilidi": {
+   "dosya": "hava_kilidi",
+   "tasarim": "V8 Tampon hava kilidi",
+   "tripo": true
+  },
+  "yedek_kilit": {
+   "dosya": "hava_kilidi",
+   "tasarim": "V8 Tampon hava kilidi",
+   "tripo": true
+  },
+  "gunes": {
+   "dosya": "gunes",
+   "tasarim": "32 Güneş tarlası",
+   "tripo": true
+  },
+  "inis": {
+   "dosya": "inis",
+   "tasarim": "33 İniş terminali",
+   "tripo": true
+  },
+  "hava_isi": {
+   "dosya": "hava_isi",
+   "tasarim": "V10 Miselyum ağı",
+   "tripo": true
+  },
+  "uyku": {
+   "dosya": "uyku",
+   "tasarim": "V4 Uyku kabinleri",
+   "tripo": true
+  },
+  "enerji_deposu": {
+   "dosya": "enerji_deposu",
+   "tasarim": "V9 Güneş omurgası",
+   "tripo": true
+  },
+  "role": {
+   "dosya": "role",
+   "tasarim": "K9 Teknik dal",
+   "tripo": true
+  },
+  "menzil": {
+   "dosya": "menzil",
+   "tasarim": ""
+  },
+  "su_geri": {
+   "dosya": "su_geri",
+   "tasarim": "K6 Dallanma düğümü",
+   "tripo": true
+  },
+  "mutfak": {
+   "dosya": "mutfak",
+   "tasarim": "L1 Ayaklı yaşam modülü",
+   "tripo": true
+  },
+  "hijyen": {
+   "dosya": "hijyen",
+   "tasarim": "L1 Ayaklı yaşam modülü",
+   "tripo": true
+  },
+  "egzersiz": {
+   "dosya": "egzersiz",
+   "tasarim": "L1 Ayaklı yaşam modülü",
+   "tripo": true
+  },
+  "kargo": {
+   "dosya": "kargo",
+   "tasarim": "K1 Regolit kalkan segmenti",
+   "tripo": true
+  },
+  "ortak_salon": {
+   "dosya": "ortak_salon",
+   "tasarim": "V1 Miselyum çekirdeği",
+   "tripo": true
+  },
+  "bitki": {
+   "dosya": "bitki",
+   "tasarim": "K3 Atmosfer kabuğu segmenti",
+   "tripo": true
+  },
+  "saglik": {
+   "dosya": "saglik",
+   "tasarim": "Regolit tümsek zinciri",
+   "tripo": true
+  },
+  "sivi_deposu": {
+   "dosya": "sivi_deposu",
+   "tasarim": "",
+   "tripo": true
+  },
+  "rover_istasyonu": {
+   "dosya": "rover_istasyonu",
+   "tasarim": "",
+   "tripo": true
+  },
+  "hangar": {
+   "dosya": "hangar",
+   "tasarim": "V6 Yapı üretim atölyesi",
+   "tripo": true
+  },
+  "isi_atim": {
+   "dosya": "isi_atim",
+   "tasarim": "",
+   "tripo": true
+  },
+  "guvenli_hacim": {
+   "dosya": "guvenli_hacim",
+   "tasarim": "V3 Kalkan sığınağı",
+   "tripo": true
+  },
+  "bilim": {
+   "dosya": "bilim",
+   "tasarim": "L2 Ayaklı laboratuvar merkezi",
+   "tripo": true
+  },
+  "su_rafinerisi": {
+   "dosya": "su_rafinerisi",
+   "tasarim": "",
+   "tripo": true
+  },
+  "yemekhane": {
+   "dosya": "yemekhane",
+   "tasarim": "V11 Regolit yaşam kümesi",
+   "onizleme": "varliklar/v11_onizleme.jpg",
+   "tripo": true
+  },
+  "gida_deposu": {
+   "dosya": "gida_deposu",
+   "tasarim": ""
+  },
+  "sessiz_salon": {
+   "dosya": "yemekhane",
+   "tasarim": "V11 Regolit yaşam kümesi",
+   "onizleme": "varliklar/v11_onizleme.jpg",
+   "tripo": true
+  },
+  "gorev_kontrol": {
+   "dosya": "gorev_kontrol",
+   "tasarim": "L2 Ayaklı laboratuvar merkezi"
+  },
+  "mudahale": {
+   "dosya": "mudahale",
+   "tasarim": "V3 Kalkan sığınağı"
+  },
+  "atik": {
+   "dosya": "atik",
+   "tasarim": "K8 Gömülü tank hücresi",
+   "tripo": true
+  },
+  "jeoloji": {
+   "dosya": "jeoloji",
+   "tasarim": "V5 Arayıcı istasyonu"
+  },
+  "kaynak": {
+   "dosya": "kaynak",
+   "tasarim": "V6 Yapı üretim atölyesi"
+  },
+  "bakim": {
+   "dosya": "bakim",
+   "tasarim": "V7 Bakım silosu",
+   "tripo": true
+  },
+  "yapi_uretimi": {
+   "dosya": "yapi_uretimi",
+   "tasarim": "V6 Yapı üretim atölyesi",
+   "tripo": true
+  },
+  "reaktor": {
+   "dosya": "reaktor",
+   "tasarim": "R1 Reaktör",
+   "tripo": true
+  }
+ },
+ "ek": [
+  {
+   "dosya": "kabuk",
+   "ad": "Atmosfer kabuğu parçası",
+   "tasarim": "K3 Atmosfer kabuğu"
+  },
+  {
+   "dosya": "astronot_yapici",
+   "ad": "Astronot, Yapıcı",
+   "tasarim": "A1 Astronot",
+   "tripo": true
+  },
+  {
+   "dosya": "astronot_biyolojik",
+   "ad": "Astronot, Biyolojik",
+   "tasarim": "A2 Astronot",
+   "tripo": true
+  },
+  {
+   "dosya": "astronot_arayici",
+   "ad": "Astronot, Arayıcı",
+   "tasarim": "A3 Astronot",
+   "tripo": true
+  },
+  {
+   "dosya": "astronot_tamir",
+   "ad": "Astronot, Tamir-Teknik",
+   "tasarim": "A4 Astronot",
+   "tripo": true
+  },
+  {
+   "dosya": "rover",
+   "ad": "Rover",
+   "tasarim": ""
+  },
+  {
+   "dosya": "inis_araci",
+   "ad": "İniş aracı",
+   "tasarim": ""
+  },
+  {
+   "dosya": "enine_gecit",
+   "ad": "Enine geçit (döndürülmüş koridor)",
+   "tasarim": "K5 Kılcal geçit",
+   "tripo": true
+  }
+ ]
+}

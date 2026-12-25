@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>WIRED</title>
+<meta name="claude:search" content="Ay üssü kurma oyunu, 3D sıra tabanlı strateji. Oyuncu Shackleton kraterinin kenarına regolit ve miselyumdan yapılar yerleştirir, atmosfer kabuğunu açıp kapatır, dört ekibe görev verir ve 10 günde başarıyı %80'in üstüne çıkarmaya çalışır. Gri ay arazisi, krem panelli arayüz, model galerisi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="src/ui/ekran.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body class="menude">
+<div id="sahne" aria-label="3D krater sahnesi"><div id="etiketler" aria-hidden="true"></div></div>
+<div id="isima" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <header id="ust"><section id="gYasam"></section><section id="gEnerji"></section><section id="gGorev"></section></header>
+  <nav id="sekme" aria-label="Paneller"><button id="sYapi" aria-pressed="false">Yapılar</button><button id="sKabuk" aria-pressed="false">Kabuk</button><button id="sEkip" aria-pressed="false">Ekipler</button><button id="sKatman" aria-pressed="false">Görünüm</button></nav>
+  <aside id="sol"></aside>
+  <aside id="sag" hidden></aside>
+  <div id="mini"><canvas id="miniC" width="540" height="288" aria-label="Mini harita, tıklanan yere bakar"></canvas><p><span style="--r:#1c1a17">Kurulu</span><span class="kes">Baskıda</span><span style="--r:#9d978b">Çalışmıyor</span><span style="--r:#b8584a">Dik, kurulmaz</span></p></div>
+  <footer id="alt"><div id="takvim" aria-label="Görev takvimi"></div><div><p id="durum"></p><p id="mesaj" role="status"></p></div>
+    <div id="dugme"><button id="geri">Geri al</button><button id="ikmal">İkmal iste</button><button id="menuAc">Menü</button><button id="bitir" class="ana">Günü bitir</button></div></footer>
+</div>
+
+<main id="menu">
+  <h1>WIRED</h1>
+  <p id="hikaye">Güneş sırtta alçalıyor. Uzun karanlık gelmeden 16 kişiye 10 günde bir üs kur.</p>
+  <div id="yukle"><i><b id="yukC"></b></i><p id="yukY" role="status">Modeller hazırlanıyor</p></div>
+  <nav id="menuD" hidden><button id="mDevam" class="ana">Devam et</button><button id="mYeni">Yeni oyun</button><button id="mModel">Modeller</button><button id="mAyar">Grafik ayarları</button><button id="mBilgi">Bilgi ve kaynaklar</button></nav>
+</main>
+
+<section id="galeri" hidden><header><h2 id="gAd"></h2><p id="gT"></p><figure id="gE" hidden><img alt="V11 Regolit yaşam kümesi, tasarım önizlemesi" width="492" height="217"><figcaption>Tasarım önizlemesi: V11 Regolit yaşam kümesi</figcaption></figure></header><div id="gL" class="scroll"></div><div id="gD"><button id="gOn">Önceki</button><button id="gSon">Sonraki</button><button id="gKapa" class="ana">Geri dön</button></div></section>
+<dialog id="pen"><div id="penI"></div></dialog>
+<script type="module" src="src/ui/ekran.js"></script>
+</body></html>
