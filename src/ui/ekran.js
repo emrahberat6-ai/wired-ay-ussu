@@ -1,4 +1,6 @@
 // WIRED arayüzü. HUD bir olay gönderir, çekirdek yeni durumu üretir, sahne ve paneller durumu çizer (H-001 düzeni).
+import { Mekik } from "../sahne/mekik.js";
+import { Miselyum } from "../sahne/miselyum.js";
 import * as THREE from "three";
 import { cekirdek } from "../sim/oyun.js";
 import { B, HARITA, KABUK, raporKomsulari } from "../sim/balance.js";
@@ -226,6 +228,7 @@ $("sag").onclick = (e) => {
 document.addEventListener("keydown", (e) => {
   if ($("pen").open || /INPUT|SELECT/.test(e.target.tagName)) return;
   if (ui.ekran === "galeri") { if (e.key === "ArrowRight") goster(galI + 1); if (e.key === "ArrowLeft") goster(galI - 1); if (e.key === "Escape") galeriKapa(); return; }
+  if (ui.ekran === "hikaye") { if (e.key === "ArrowRight") $("aIleri").click(); if (e.key === "ArrowLeft" && hikI) hikaye(hikI - 1); if (e.key === "Escape") yeni(); return; }
   if (ui.ekran !== "oyun") return;
   if (e.key === "Escape") { if (S.uc) S.uc.z = 1; birak(); ui.mesaj = ""; ui.kotu = false; ciz(); }
   if (e.key.toLowerCase() === "r" && elde()) { ui.yon = ui.yon ? 0 : 90; ciz(); }
@@ -273,8 +276,28 @@ function basla(yeniMi) {
   Object.assign(ui, { ekran: "oyun", panel: DAR() && !yeniMi ? null : "yapi" }); $("menu").hidden = true; $("hud").hidden = false; S.kon.enabled = true; birak(); U.temizle(); U.esitle({ ...oyun, ilk: true }, C.akis(oyun));
   Object.assign(ui, { mesaj: yeniMi ? "İlk iş bir koridor. Sıradaki işlerden birine tıkla, yeri haritada görünsün." : "", kotu: false }); if (yeniMi && !DURGUN) { S.kamera([-150, 42, 120], [-30, 6, -20]); kamera("genel", 5); } else kamera("genel", 0); ciz();
 }
-function yeni() { if (oyun) gecmis.push(oyun); oyun = C.yeniOyun({ tohum: Math.floor(Math.random() * 20) }); ui.tum = null; sakla(KAYIT, oyun); basla(true); }
-$("mYeni").onclick = yeni; $("mDevam").onclick = () => basla(false);
+function yeni() { if (oyun) gecmis.push(oyun); oyun = C.yeniOyun({ tohum: Math.floor(Math.random() * 20) }); ui.tum = null; sakla(KAYIT, oyun); $("anlati").hidden = true; mek?.kapat(); mis?.kapat(); U.g.visible = true; basla(true); }
+
+// ---------- giriş hikâyesi (K-004 "Uzun gece öncesi"); kayıtlı oyun ancak "Başla" ya da "Geç" ile değişir
+const BAS = C.yeniOyun({ tohum: 0 }), O2GUN = Math.floor(BAS.stok.o2 / -C.akis(BAS).net.o2);
+const HIKAYE = [
+  { b: "Mekiğimiz parçalandı", y: "Ay'ın güney kutbuna inerken gövde dağıldı. Parçalarla birlikte Shackleton kraterinin içine düştük.", mekik: "ucus", kam: [[-62, 15, 40], [-2, 24, -34]], son: [[-58, 14, 38], [-10, 19, -30]] },
+  { b: "16 kişi kurtulduk", y: `Kraterin iç yamacındayız. Enkazdan ${say(BAS.stok.o2)} kg oksijen, ${say(BAS.stok.su)} kg su ve ${say(BAS.stok.gida)} kg gıda çıktı. Oksijen ancak ${O2GUN} gün yeter.`, mekik: "enkaz", gunes: -7, yer: true, kam: [[-52, 2.6, -10.5], [-41, -0.7, -4]], son: [[-49.5, 2.1, -9.5], [-41, -0.5, -4]] },
+  { b: "Güneş sırtta alçalıyor", y: "Işık yukarıda, kraterin sırtında kaldı. 7. gün uzun karanlık başlıyor. O gün gelmeden enerji deposu, sığınak ve yaşam desteği hazır olmalı.", mekik: "enkaz", gece: 1, kam: [[-70, 16, 40], [-18, -3, 0]], son: [[-58, 12, 30], [-17, -2, 0]] },
+  { b: "Miselyum çekirdeği sağlam", y: "Üssü bu çekirdekten büyüteceğiz. Dış kütleyi Ay toprağından, yani regolitten basacağız. Örgüyü ve bağlantıları miselyum kuracak.", mekik: "enkaz", mis: true, gece: 0.3, gunes: 3.4, yer: true, kam: [[-56, 7, 17.5], [-41.5, -2.6, 6]], son: [[-52, 5.6, 19.5], [-40.5, -2.3, 6]] },
+  { b: "10 günde bir üs kur", y: "Yeni evimiz bu kraterin içi. Koridorlar üssü birbirine bağlar, bağlanmayan yapı çalışmaz. İlk koridoru sen kur.", us: true, kam: [[-54, 15, 36], [-26, 5, -8]], son: [[-20, 17, 38], [-6, 5, -10]] },
+];
+let hikI = 0, mek = null, mis = null; S.her.push((dt) => { mek?.adim(dt); mis?.adim(dt); });
+function hikaye(i = 0) {
+  const h = HIKAYE[hikI = i], ilk = ui.ekran !== "hikaye"; ui.ekran = "hikaye"; $("menu").hidden = true; $("anlati").hidden = false; S.kon.enabled = false;
+  if (ilk || !!HIKAYE[i].us !== !!ui.hikUs) { ui.hikUs = h.us; const v = h.us ? vitrin : C.yeniOyun({ tohum: 0 }); U.temizle(); U.esitle({ ...v, ilk: true }, C.akis(v)); etiketler(); }
+  if (h.mekik) { mek ??= new Mekik(S); if (h.mekik === "ucus") mek.ucus(DURGUN ? 4.2 : 0); else mek.enkaz(); } else mek?.kapat(); if (h.mis) { mis ??= new Miselyum(S, U.t.acik); mis.ac(DURGUN ? 9 : 0); } else mis?.kapat(); U.g.visible = h.mekik !== "ucus";
+  S.gunesKonum(h.gunes ?? (h.us ? 1.4 : 0)); S.geceHedef = h.gece ?? 0; const f = Math.min(1.5, Math.max(1, 1.1 / S.kam.aspect)), kot = h.yer ? S.arazi.kot(-39.5, -4) : 0, uz = ([p, t]) => [p.map((v, n) => t[n] + (v - t[n]) * (h.yer && !h.mis ? 1 : f) + (n === 1 ? kot : 0)), [t[0], t[1] + kot, t[2]]];
+  S.kamera(...uz(DURGUN ? h.son : h.kam)); if (!DURGUN) S.kamera(...uz(h.son), 9);
+  $("aNo").textContent = `${i + 1} / ${HIKAYE.length}`; $("aB").textContent = h.b; $("aY").textContent = h.y; $("aGeri").hidden = !i; $("aGec").hidden = i === HIKAYE.length - 1; $("aIleri").textContent = i < HIKAYE.length - 1 ? "Devam" : "Başla"; $("aIleri").focus({ preventScroll: true });
+}
+$("aIleri").onclick = () => (hikI < HIKAYE.length - 1 ? hikaye(hikI + 1) : yeni()); $("aGeri").onclick = () => hikaye(hikI - 1); $("aGec").onclick = yeni;
+$("mYeni").onclick = () => hikaye(0); $("mDevam").onclick = () => basla(false);
 
 // ---------- model galerisi
 let galG = null, galI = 0, galTut = false, zemin = null; const GAL = [...yapilar.filter((t) => t.id !== "yedek_kilit").map((t) => ({ ad: t.ad, ...MODEL.yapi[t.id], id: t.id })), ...MODEL.ek];
@@ -304,9 +327,9 @@ $("mBilgi").onclick = () => pencere(`<h2>Bilgi ve kaynaklar</h2><p>Oyundaki her 
   <li>Kişi başı günde 0,89 kg oksijen, 2,79 kg su, 1,76 kg gıda (${L("https://ntrs.nasa.gov/citations/20190027563", "NASA kütle dengesi")}).</li><li>Suyun yaklaşık %98'i geri kazanılır (${L("https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/", "NASA ECLSS")}).</li>
   <li>Shackleton krateri 21 km genişliğinde ve 4 km derinliğindedir. Kenarı uzun süre güneş alır, tabanı kalıcı gölgededir (${L("https://science.nasa.gov/svs/visualizing-shackleton-crater/", "NASA SVS")}).</li><li>Apollo 12 inişinin tozu 155 m ötedeki Surveyor 3'ü aşındırdı. İniş terminali bu yüzden yaşam yapılarından uzak durur (${L("https://www.nasa.gov/wp-content/uploads/2017/10/617743main_nasa-usg_lunar_historic_sites_reva-508.pdf", "NASA")}).</li>
   <li>Fisyon reaktörü yaşam alanından 1 km'den uzağa kurulur (${L("https://ntrs.nasa.gov/citations/20220004670", "NTRS")}).</li><li>Ay gecesi yaklaşık 14 Dünya günü sürer, kutuplarda değişir (${L("https://ntrs.nasa.gov/citations/20080034478", "NTRS")}).</li></ul>
-  <h3>Oyun kuralı</h3><p>Raporda yan yana yazılan yapılar birbirine değerse verim %10 artar (takımın tasarım raporu, yapı föyleri 01–35). Yapım süreleri, üretim miktarları, moral, komşuluk, kabuk ve ekip etkileri ile başarı puanı takımın kuralıdır. Arazi temsilidir, ölçekli harita değildir.</p><h3>Yapım dili</h3><p>Dış kütle basılmış ay regolitidir. Örgü ve bağlantılar miselyum kompozitidir. Modeller takımın Faz 3 eskizlerinden ve model listesinden kuruldu.</p><div class="sat"><button class="ana" data-kapa>Kapat</button></div>`);
+  <h3>Oyun kuralı</h3><p>Raporda yan yana yazılan yapılar birbirine değerse verim %10 artar (takımın tasarım raporu, yapı föyleri 01–35). Yapım süreleri, üretim miktarları, moral, komşuluk, kabuk ve ekip etkileri ile başarı puanı takımın kuralıdır. Arazi temsilidir, ölçekli harita değildir. Mekik kazası takımın kurgusudur.</p><h3>Yapım dili</h3><p>Dış kütle basılmış ay regolitidir. Örgü ve bağlantılar miselyum kompozitidir. Modeller takımın Faz 3 eskizlerinden ve model listesinden kuruldu.</p><div class="sat"><button class="ana" data-kapa>Kapat</button></div>`);
 let yavas = 0; S.fpsOlay = (f) => { if (ayar.duzey) return; yavas = f < 26 && f > 3 ? yavas + 1 : 0; // 3 altı: pencere arkada, tarayıcı yavaşlatmış
    const s = Object.keys(DUZEY), i = s.indexOf(S.duzey); if (yavas >= 2 && i < 3) { yavas = 0; S.ayarla(s[i + 1]); } };
 
 $("yukle").hidden = true; $("menuD").hidden = false; if (sicak) basla(false); else menu(); S.basla();
-window.__luna = { S, U, C, ui, get oyun() { return oyun; }, set oyun(s) { oyun = s; }, ciz, basla, menu, yeni, oner, kurKare, bitir, galeri, goster, GAL }; // konsoldan deneme için
+window.__luna = { S, U, C, ui, hikaye, get oyun() { return oyun; }, set oyun(s) { oyun = s; }, ciz, basla, menu, yeni, oner, kurKare, bitir, galeri, goster, GAL }; // konsoldan deneme için

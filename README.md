@@ -1,6 +1,6 @@
 # WIRED
 
-Shackleton kraterinin kenarında 16 kişilik bir Ay üssünü 10 günde kurduğun, tarayıcıda çalışan 3D simülasyon.
+Shackleton kraterinin içinde 16 kişilik bir Ay üssünü 10 günde kurduğun, tarayıcıda çalışan 3D simülasyon.
 EarthBase Hackathon 2026, Milli Ay Üssü App Tasarımı Yarışması. Takım: WIRED.
 
 **Oyna:** https://emrahberat6-ai.github.io/wired-ay-ussu/
